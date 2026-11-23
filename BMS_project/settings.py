@@ -83,7 +83,7 @@ WSGI_APPLICATION = 'BMS_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'bsm_db ',
+        'NAME': 'bsm_db',
         'USER': 'root',
         'PASSWORD': os.getenv('DB_password'),
         'HOST': 'localhost',
