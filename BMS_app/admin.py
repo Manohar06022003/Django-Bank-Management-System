@@ -1,3 +1,6 @@
 from django.contrib import admin
+from BMS_app.models import User,Bank_account,Transaction
 
-# Register your models here.
+admin.site.register(User)
+admin.site.register(Bank_account)
+admin.site.register(Transaction)

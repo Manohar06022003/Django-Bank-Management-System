@@ -29,30 +29,45 @@ class Bank_account(models.Model):
 class Transaction(models.Model):
 
     transaction_id = models.AutoField(primary_key=True)
-    account_id = models.ForeignKey(Bank_account, on_delete=models.PROTECT, related_name='transaction')
-    TRANSACTION_TYPES = [('DEPOSIT', 'Deposit'),
-                        ('WITHDRAWAL' , 'Withdrawal'),
-                        ('TRANSFER' , 'Transfer')
-                        ]
 
-    transaction_type= models.CharField(max_length=20, choices=TRANSACTION_TYPES)
-    amount = models.DecimalField(max_digits=20 , decimal_places=2,default=0.0)
-    date =models.DateTimeField(auto_now_add=True)
-    TRANSACTION_STATUS =[
-        ('PENDING','Pending'),
-        ('SUCCESS','Success'),
-        ('FAILED','Failed'),
-        ('REVERSED','Reversed'),
+    sender_account = models.ForeignKey(Bank_account,
+        on_delete=models.PROTECT,
+        related_name='sent_transactions'
+    )
+
+    receiver_account = models.ForeignKey(Bank_account,on_delete=models.PROTECT,related_name='received_transactions',null=True,blank=True)
+
+    TRANSACTION_TYPES = [
+        ('DEPOSIT', 'Deposit'),
+        ('WITHDRAWAL', 'Withdrawal'),
+        ('TRANSFER', 'Transfer'),
     ]
-    status =models.CharField(max_length=20,choices=TRANSACTION_STATUS,default='PENDING')
 
-class MoneyTransfer(models.Model):
+    transaction_type = models.CharField(
+        max_length=20,
+        choices=TRANSACTION_TYPES
+    )
 
-    transfer_id = models.AutoField(primary_key=True)
-    sender_account = models.ForeignKey(Bank_account,on_delete=models.PROTECT,related_name='sent_transfer')
-    receiver_account=models.ForeignKey(Bank_account,on_delete=models.PROTECT,related_name='received_transfers')
-    amount = models.DecimalField(max_digits=20,decimal_places=2,default=0.0)
+    amount = models.DecimalField(
+        max_digits=20,
+        decimal_places=2
+    )
+
     timestamp = models.DateTimeField(auto_now_add=True)
+
+    TRANSACTION_STATUS = [
+        ('PENDING', 'Pending'),
+        ('SUCCESS', 'Success'),
+        ('FAILED', 'Failed'),
+        ('REVERSED', 'Reversed'),
+    ]
+
+    status = models.CharField(
+        max_length=20,
+        choices=TRANSACTION_STATUS,
+        default='PENDING'
+    )
+
 
 
 
