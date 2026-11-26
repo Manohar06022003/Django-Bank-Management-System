@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | MyBank{% endblock %}
+
+{% block content %}
+
+<div class="signup-wrapper">
+
+    <div class="signup-card">
+
+        <!-- LEFT SIDE: SIGNUP FORM -->
+
+        <div class="signup-form-section">
+
+            <div class="brand">
+                <span class="brand-icon">M</span>
+                <span>MyBank</span>
+            </div>
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Start your financial journey with us.
+            </p>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="#">Login here</a>
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input
+                        type="text"
+                        name="full_name"
+                        class="form-control"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input
+                        type="tel"
+                        name="phone_number"
+                        class="form-control"
+                        placeholder="Enter your phone number"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input
+                        type="password"
+                        name="password1"
+                        class="form-control"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input
+                        type="password"
+                        name="password2"
+                        class="form-control"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                </div>
+
+                <div class="form-check mb-3">
+
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    <label class="form-check-label" for="terms">
+                        I agree to the Terms & Conditions.
+                    </label>
+
+                </div>
+
+                <button type="submit" class="signup-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: VISUAL SECTION -->
+
+        <div class="signup-visual-section">
+
+            <div class="visual-content">
+
+                <div class="visual-circle">
+
+                    <div class="bank-icon">
+                        <i class="bi bi-bank2"></i>
+                    </div>
+
+                    <div class="floating-icon icon-one">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div class="floating-icon icon-two">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+
+                </div>
+
+                <h3>Banking made simpler.</h3>
+
+                <p>
+                    Manage your money, track transactions
+                    and enjoy a secure banking experience.
+                </p>
+
+                <div class="security-text">
+                    <i class="bi bi-shield-lock"></i>
+                    Secure & Reliable Banking
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

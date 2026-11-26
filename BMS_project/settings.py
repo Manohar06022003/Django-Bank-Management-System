@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'BMS_app',
 ]
 
 AUTH_USER_MODEL = 'BMS_app.User'
