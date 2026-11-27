@@ -1,0 +1,179 @@
+/* Main Container */
+.login-container {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background-color: #F5F3EB;
+}
+
+/* Login Card */
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Bank Logo */
+.bank-logo {
+    width: 65px;
+    height: 65px;
+    background-color: #E9F0E8;
+    color: #176B52;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+
+/* Heading */
+.login-card h2 {
+    text-align: center;
+    color: #25352D;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Description */
+.login-description {
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 22px;
+}
+
+/* Labels */
+.form-group label {
+    display: block;
+    color: #25352D;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Input Container */
+.input-container {
+    position: relative;
+}
+
+/* Input Icons */
+.input-container i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #176B52;
+    font-size: 18px;
+}
+
+/* Input Fields */
+.input-container input {
+    width: 100%;
+    padding: 13px 15px 13px 45px;
+    border: 1px solid #D9DED8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+/* Input Focus */
+.input-container input:focus {
+    border-color: #176B52;
+    box-shadow: 0 0 0 3px rgba(23, 107, 82, 0.12);
+}
+
+/* Remember Me and Forgot Password */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.remember-me {
+    color: #555555;
+}
+
+.remember-me input {
+    accent-color: #176B52;
+    margin-right: 5px;
+}
+
+.forgot-password {
+    color: #176B52;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    color: #10543F;
+    text-decoration: underline;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background-color: #176B52;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #10543F;
+}
+
+.login-btn i {
+    margin-left: 8px;
+}
+
+/* Signup Link */
+.signup-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.signup-link a {
+    color: #176B52;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.signup-link a:hover {
+    color: #10543F;
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .form-options {
+        font-size: 12px;
+    }
+
+}

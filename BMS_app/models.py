@@ -7,7 +7,7 @@ class User(AbstractUser):
     phone_number = models. CharField(max_length = 10, unique=True, null = True , blank = True)
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS =['phone_number']
+    REQUIRED_FIELDS =['username']
 
     def __str__(self):
         return f"userID: {self.user_id},Username:{self.username}, Email: {self.email}, Phone_number: {self.phone_number}"

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    MyBank | Login
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <!-- Bank Logo -->
+        <div class="bank-logo">
+            <i class="bi bi-bank2"></i>
+        </div>
+
+        <!-- Heading -->
+        <h2>Welcome Back!</h2>
+
+        <p class="login-description">
+            Login to access your banking account.
+        </p>
+
+        <!-- Login Form -->
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Display Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Email or Phone Number -->
+            <div class="form-group">
+                <label for="username">Email or Phone Number</label>
+
+                <div class="input-container">
+                    <i class="bi bi-person"></i>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter email or phone number"
+                        value="{{ request.POST.username|default:'' }}"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="input-container">
+                    <i class="bi bi-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember_me">
+                    Remember me
+                </label>
+
+                <a href="#" class="forgot-password">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-btn">
+                Login
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <!-- Signup Link -->
+        <div class="signup-link">
+            Don't have an account?
+            <a href="{% url 'sign_up' %}">Create Account</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

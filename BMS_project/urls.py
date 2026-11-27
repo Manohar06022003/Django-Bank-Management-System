@@ -20,5 +20,9 @@ from BMS_app import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.sign_up,name ='sign_up')
+    path('',views.login_view,name ='login'),
+    path('sign_up_page/',views.sign_up,name='sign_up'),
+    path('login_page/',views.login_view,name='login'),
+    path('dashboard/',views.dashboard,name = 'dashboard'),
+
 ]

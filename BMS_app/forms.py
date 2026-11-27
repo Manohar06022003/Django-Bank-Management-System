@@ -12,9 +12,13 @@ class user_form(forms.ModelForm):
         cleaned_data= super().clean()
         password=cleaned_data.get("password")
         confirm_password=cleaned_data.get("confirm_password")
-
-        if password != self.confirm_password:
-            raise forms.ValidationError("password is not matching")
-
+        if password and confirm_password:
+            if password != confirm_password:
+                
+                self.add_error(
+                    'confirm_password',
+                    'Password is not matching'
+                )
+        
         return cleaned_data
 
